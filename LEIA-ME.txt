@@ -1,0 +1,32 @@
+DIABO DETECTOR — v1.0
+
+O QUE FAZ
+- Teclado Android próprio com layout QWERTY em português.
+- Detecta “diabo” sem diferenciar maiúsculas/minúsculas assim que você termina de digitar a palavra isolada (sem diferenciar maiúsculas/minúsculas).
+- Mostra “PINTO” no centro da tela por 3 segundos.
+- Ativação/desativação dentro do aplicativo.
+- A verificação acontece localmente; o projeto não contém código de rede, analytics ou gravação do texto digitado.
+
+IMPORTANTE
+Por limitações de segurança do Android, o app só consegue observar as teclas digitadas quando o próprio Diabo Detector está selecionado como teclado. Ele não consegue monitorar o texto digitado em outro teclado. A permissão “Exibir sobre outros apps” é necessária para mostrar a palavra por cima de outros aplicativos.
+
+REQUISITOS
+- Android 8.0 (API 26) ou superior.
+- Permitir “Exibir sobre outros apps”.
+- Ativar o teclado nas configurações de Idioma e entrada e selecioná-lo no seletor de teclado.
+
+GERAR APK PELO GITHUB (SEM INSTALAR SDK NO CELULAR)
+1. Extraia esta pasta.
+2. Crie um repositório GitHub vazio e envie o CONTEÚDO desta pasta para a branch main (incluindo a pasta .github).
+3. Abra a aba Actions do repositório.
+4. Se necessário, habilite workflows e execute “Build Android APK” em Run workflow. Também compila automaticamente ao enviar commits para main/master.
+5. Abra a execução concluída e baixe o artefato “DiaboDetector-debug-apk”.
+6. Extraia o APK do ZIP baixado e instale-o no Android. Talvez seja necessário autorizar a instalação pelo navegador/gerenciador de arquivos.
+
+GERAR LOCALMENTE COM ANDROID SDK
+Na raiz do projeto, com JDK 17, Gradle 8.9 e Android SDK Platform 35 instalados:
+  gradle assembleDebug
+O APK será criado em app/build/outputs/apk/debug/app-debug.apk.
+
+NOTAS DE TESTE
+Este projeto ainda precisa ser compilado e testado em aparelhos reais. Teclados de terceiros podem ter comportamentos diferentes, e fabricantes podem impor restrições a janelas sobrepostas. O teclado é propositalmente básico e não substitui todos os recursos de teclados comerciais (sugestões, swipe, ditado, emojis e correção automática).
